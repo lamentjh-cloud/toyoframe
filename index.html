@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ece8de">
+<title>TOYO FRAME — 개인 디지털 갤러리</title>
+<style>
+:root{color-scheme:light;--paper:#ece8de;--ink:#222420;--muted:#686a61;--line:#aaa99f;--accent:#c84b22;--white:#f6f3eb;--ui-font:Arial,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui-font)}button,input,select{font:inherit}button{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}button,input,select{border-radius:0}
+#dashboard{max-width:1510px;margin:auto;padding:clamp(20px,3.7vw,56px);min-height:100dvh;display:flex;flex-direction:column}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:6px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;font-weight:700;font-size:12px;letter-spacing:.055em}.brand{display:flex;align-items:center;gap:10px}.branddot{display:inline-block;background:var(--accent);width:9px;height:9px}.edition{color:var(--muted)}
+.main-grid{display:grid;grid-template-columns:minmax(250px,1.01fr) minmax(240px,1fr) minmax(285px,1.13fr);gap:clamp(22px,3vw,44px);padding:34px 0 30px;flex:1;align-items:start}.intro{min-width:0;position:sticky;top:25px}.intro-title h1{font-size:clamp(58px,7.2vw,112px);font-weight:900;line-height:.81;letter-spacing:-.095em;margin:9px 0 27px}.intro-title h1 span{color:var(--accent)}.intro-sub{font-size:clamp(16px,1.8vw,23px);font-weight:700;letter-spacing:-.04em;padding-bottom:27px;border-bottom:2px solid var(--ink)}
+.collection-overview{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 25px}.stat{display:flex;flex-direction:column;gap:8px;padding:19px 8px 14px 0;border-bottom:1px solid var(--ink)}.stat+.stat{border-left:1px solid var(--line);padding-left:12px}.stat span{font-size:12px;color:var(--muted)}.stat strong{font-size:clamp(24px,3.3vw,48px);font-weight:700;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.launch{display:grid;gap:8px}.outline,.accent{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:9px 13px;border:1px solid var(--ink);background:transparent;font-weight:700;text-align:left}.outline:hover:not(:disabled){background:#ddd9cf}.accent{background:var(--accent);color:white;border-color:var(--accent)}.accent:hover:not(:disabled){background:#a73814}.big{min-height:72px;font-size:21px}.big span{font-size:32px;line-height:1}.help-short{margin-top:13px;font-size:12px;color:var(--muted);line-height:1.6}
+h2{margin:0;display:flex;justify-content:space-between;align-items:center;gap:9px;padding:5px 0 12px;border-bottom:2px solid var(--ink);font-size:20px;letter-spacing:-.035em}h2 span{font-size:11px;color:var(--muted);letter-spacing:.05em;font-weight:700}h3{font-size:14px;margin:0;letter-spacing:-.025em}
+.sources-menu{display:flex;flex-direction:column}.source{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;min-height:55px;padding:9px 10px}.source.active{background:var(--ink);color:var(--white);border-color:var(--ink)}.source:not(.active):hover{background:#dfdbd1}.source-title{font-weight:700;font-size:15px}.count{font-size:14px;font-variant-numeric:tabular-nums}.source.active .count{color:#f2a488}.subheading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.textbutton{background:none;border:0;color:var(--accent);font-size:12px;padding:8px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+select{appearance:auto;width:100%;min-width:0;border:1px solid var(--line);color:var(--ink);background:var(--white);padding:8px 10px;min-height:42px;font-size:13px}
+.album-list{margin-top:9px;max-height:230px;overflow:auto;border-bottom:1px solid var(--line)}.album-row{width:100%;min-height:37px;border:0;border-top:1px solid #ccc9bf;background:transparent;display:flex;gap:10px;justify-content:space-between;text-align:left;padding:7px 4px;font-size:12px}.album-row span:first-child{overflow-wrap:anywhere}.album-row span:last-child{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.album-row.selected{font-weight:bold;color:var(--accent)}.empty-albums{padding:13px 2px;color:var(--muted);font-size:12px}
+.import-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.checkline,.toggles label{display:flex;gap:7px;align-items:center;font-size:12px;line-height:1.4;min-height:35px}.checkline{margin-top:8px}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;flex:none;margin:0}.note{font-size:12px;line-height:1.55;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.builtin-tools{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:12px}.builtin-tools summary{cursor:pointer;font-weight:700;min-height:32px}.builtin-tools p{color:var(--muted)}.builtin-tools .outline{font-size:12px;width:100%}
+.field{display:grid;grid-template-columns:100px minmax(0,1fr);gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0;min-height:53px}.field label{font-weight:600;font-size:13px;letter-spacing:-.03em}.field select{border:0;background:transparent;text-align-last:right;padding:4px 2px 4px 0;min-height:34px}.theme-preview{display:flex;align-items:center;justify-content:center;gap:12px;height:100px;background:#201f1e;padding:10px;margin:9px 0;overflow:hidden}.sample-art{width:50px;height:67px;background:#d9cfb7;overflow:hidden;position:relative;display:grid;place-items:center}.sample-art span:nth-child(1){position:absolute;width:80%;height:60%;bottom:-8%;left:0;background:#536e78;transform:rotate(-24deg)}.sample-art span:nth-child(2){position:absolute;width:35%;aspect-ratio:1;right:7%;top:13%;border-radius:50%;background:#c84b22}.sample-art span:nth-child(3){position:absolute;width:45%;height:28%;bottom:12%;right:0;background:#39403a}.sample-art.second{background:#c0cec8}.sample-art.second span:nth-child(2){background:#e0bd69}.theme-preview.museum{background:#e7e1d3}.theme-preview.museum .sample-art{border:7px solid #f9f5e9;outline:1px solid #939087}.theme-preview.classic{background:#34302b}.theme-preview.classic .sample-art{border:7px solid #a58954;outline:2px solid #533c28}
+.toggles{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;gap:1px}.audioheading{border-top:2px solid var(--ink);padding-top:11px;margin-top:9px}.muted{font-size:12px;color:var(--muted)}.audio-row{display:flex;gap:12px;align-items:center}.audio-row .outline{flex:1}.volume{grid-template-columns:100px minmax(0,1fr) 34px}.volume input{width:100%;accent-color:var(--accent)}.volume output{font-size:12px;text-align:right}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;font-size:11px;font-weight:700;color:var(--muted)}
+#viewer{position:fixed;inset:0;z-index:99;overflow:hidden;background:#111;color:#fff;touch-action:pan-y;isolation:isolate;user-select:none;-webkit-user-select:none}body.viewing{overflow:hidden}#backdrop{position:absolute;inset:-30px;background-position:center;background-size:cover;filter:blur(30px) brightness(.46);pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s}#viewer[data-bg=blur] #backdrop{opacity:1}#viewer[data-bg=white]{background:#f5f5f0;color:#222}#viewer[data-bg=black]{background:#111;color:#eee}#viewer[data-bg=theme][data-theme=museum]{background:#dcd8cf;color:#262626}#viewer[data-bg=theme][data-theme=classic]{background:#2b251f;color:#f1e9d7}
+.stage,.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.layer{gap:clamp(8px,1.8vw,34px);pointer-events:none;opacity:1;will-change:opacity,transform}.layer.fadeIn{animation:fadein .65s ease-out both}.layer.fadeOut{animation:fadeout .65s ease-out both}.layer.slideIn{animation:slidein .55s cubic-bezier(.25,.8,.25,1) both}.layer.slideOut{animation:slideout .55s cubic-bezier(.25,.8,.25,1) both}.layer.reverse.slideIn{animation-name:slideinreverse}.layer.reverse.slideOut{animation-name:slideoutreverse}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes fadeout{from{opacity:1}to{opacity:0}}@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}@keyframes slideout{from{transform:none}to{transform:translateX(-100%)}}@keyframes slideinreverse{from{transform:translateX(-100%)}to{transform:none}}@keyframes slideoutreverse{from{transform:none}to{transform:translateX(100%)}}
+.frame{position:relative;flex:none;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}.frame img{width:100%;height:100%;display:block;object-fit:contain;min-width:0;min-height:0}.frame.cover img{object-fit:cover}.museum .frame{background:#f8f3e8;border:1px solid #a7a195;box-shadow:0 3px 18px #30271b26}.classic .frame{background:#e9dfc8;border:clamp(5px,1vw,14px) ridge #ae9364;box-shadow:0 3px 20px #0006}
+#viewControls{position:absolute;inset:0;transition:opacity .25s;pointer-events:none;z-index:5}#viewControls.hidden-ui{opacity:0}#viewControls.hidden-ui button{pointer-events:none}#viewControls button{pointer-events:auto;min-width:46px;min-height:44px;border:1px solid #fff6;color:#fff;background:#161714e6;display:flex;align-items:center;justify-content:center;padding:7px 12px;white-space:nowrap;font-weight:700}#viewControls button:hover{background:#383933}#viewControls button.active{color:#ffaf78;border-color:#ffaf78}.topbar,.bottombar{position:absolute;display:flex;align-items:center;gap:7px;pointer-events:none;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}.topbar{top:max(12px,env(safe-area-inset-top))}.topbar>div{flex:1;min-width:0;text-align:center;filter:drop-shadow(0 1px 3px #000);color:white;font-size:12px;display:flex;flex-direction:column;pointer-events:none;text-shadow:0 1px 2px #000,0 0 5px #000}.topbar>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bottombar{bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}#viewFavs{display:flex;gap:4px}#prev,#next,#playPause,#fullscreen,#toggleMusic{font-size:23px}#viewClock{position:absolute;right:3.5%;top:8%;text-align:right;z-index:3;font-size:clamp(19px,3vw,44px);font-variant-numeric:tabular-nums;font-weight:700;text-shadow:0 2px 6px #0009;color:#fff;line-height:1.12}#viewClock small{display:block;font-size:.36em;font-weight:500;letter-spacing:.04em;margin-top:5px}#viewInfo{position:absolute;bottom:9%;left:5%;right:5%;text-align:center;font-size:clamp(10px,1.2vw,17px);text-shadow:0 1px 3px #000,0 0 8px #000;color:white;overflow-wrap:anywhere;z-index:3}#viewMessage{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);background:#222e;color:white;font-size:13px;padding:8px 14px;max-width:85%;text-align:center;z-index:6}
+@media(max-width:1100px){.main-grid{grid-template-columns:minmax(250px,.8fr) minmax(0,1fr);gap:24px}.intro{position:static;grid-row:span 2}.sources,.settings{grid-column:2}.intro-title h1{font-size:clamp(55px,9vw,100px)}}
+@media(max-width:700px){#dashboard{padding:18px max(18px,env(safe-area-inset-left)) 24px}.main-grid{grid-template-columns:1fr;gap:25px;padding-top:23px}.intro,.sources,.settings{grid-column:1;grid-row:auto}.intro-title h1{font-size:clamp(72px,14vw,102px);margin:6px 0 14px}.intro-sub{padding-bottom:16px}.collection-overview{margin-bottom:14px}.stat{padding:12px 8px 12px 0}.stat strong{font-size:35px}.big{min-height:54px}.launch{grid-template-columns:1.15fr 1fr}.launch .outline{font-size:13px}.help-short{margin-top:7px}.field{grid-template-columns:110px minmax(0,1fr)}.volume{grid-template-columns:110px minmax(0,1fr) 36px}.album-list{max-height:150px}.mast{font-size:10px}.bottombar{gap:5px}#viewControls button{min-width:42px;padding:7px 9px;font-size:14px}#prev,#next,#playPause,#fullscreen,#toggleMusic{font-size:21px}.topbar>div{font-size:11px}.theme-preview{height:90px}}
+@media(prefers-reduced-motion:reduce){.layer.fadeIn,.layer.fadeOut,.layer.slideIn,.layer.slideOut{animation-duration:.01ms}#viewControls{transition:none}}
+
+</style>
+</head>
+<body>
+<main id="dashboard">
+  <header class="mast"><div class="brand">AI TOYO STUDIO<span class="branddot"></span></div><span class="edition">TOYO FRAME / DF–01</span></header>
+  <div class="main-grid">
+    <section class="intro">
+      <div class="intro-title"><h1>TOYO<br>FRAME<span>.</span></h1><div class="intro-sub">개인 디지털 갤러리</div></div>
+      <div class="collection-overview">
+        <div class="stat"><span>작품</span><strong id="artCount">0</strong></div>
+        <div class="stat"><span>앨범</span><strong id="albumCount">0</strong></div>
+        <div class="stat"><span>즐겨찾기</span><strong id="favCount">0</strong></div>
+      </div>
+      <div class="launch"><button class="accent big" id="start" disabled>전시 시작 <span>↗</span></button><button id="resume" class="outline" disabled>이어서 감상 <span>→</span></button></div>
+      <div class="help-short">감상 중 화면 터치 또는 마우스 이동으로 메뉴를 표시합니다.</div>
+    </section>
+    <section class="sources" aria-label="갤러리">
+      <h2>갤러리 <span>GALLERY</span></h2>
+      <div class="sources-menu">
+        <button class="source active" data-source="all"><span class="source-title">전체 갤러리</span><span id="nAll" class="count">0</span></button>
+        <button class="source" data-source="builtin"><span class="source-title">내장 작품</span><span id="nBuilt" class="count">0</span></button>
+        <button class="source" data-source="local"><span class="source-title">사용자 작품</span><span id="nLocal" class="count">0</span></button>
+        <button class="source" data-source="favorites"><span class="source-title">즐겨찾기</span><span id="nFav" class="count">0</span></button>
+      </div>
+      <div class="album-section">
+        <div class="subheading"><h3>앨범</h3><button id="clearLocal" class="textbutton">사용자 작품 비우기</button></div>
+        <select id="album" aria-label="앨범 선택"><option value="all">전체 앨범 · 연속 전시</option></select>
+        <div class="album-list" id="albumList"></div>
+      </div>
+      <div class="import-options">
+        <button id="folderBtn" class="outline">＋ 폴더 추가</button>
+        <button id="filesBtn" class="outline">＋ 사진 선택</button>
+        <input id="folderFiles" type="file" webkitdirectory multiple hidden>
+        <input id="photoFiles" type="file" accept="image/*" multiple hidden>
+      </div>
+      <label class="checkline"><input type="checkbox" id="keep" checked> 선택한 파일을 브라우저에 보관 (이어보기)</label>
+      <div id="importStatus" role="status" class="note">작품 폴더 또는 사진을 선택하세요. 파일은 외부에 전송되지 않습니다.</div>
+      <details class="builtin-tools"><summary>내장 갤러리 목록 만들기</summary><p>패키지의 images 폴더에 작품을 넣고, 아래 버튼으로 그 폴더를 선택하세요. 내려받은 gallery.js를 기존 파일 대신 저장하면 다음 실행부터 자동으로 읽습니다.</p><button id="manifestBtn" class="outline">images 폴더 선택 → 목록 저장</button><input id="manifestFiles" type="file" webkitdirectory multiple hidden></details>
+    </section>
+    <section class="settings" aria-label="전시 설정">
+      <h2>전시 환경 <span>DISPLAY</span></h2>
+      <div class="field"><label for="interval">전환 간격</label><select id="interval"><option value="5">5초</option><option value="10">10초</option><option value="15">15초</option><option value="30">30초</option><option value="60">1분</option><option value="120">2분</option><option value="300">5분</option><option value="600">10분</option><option value="1800">30분</option><option value="3600">60분</option></select></div>
+      <div class="field"><label for="order">재생 순서</label><select id="order"><option value="sequence">파일명 순서 · 앨범 연속</option><option value="albumShuffle">스마트 셔플 · 앨범별</option><option value="globalShuffle">스마트 셔플 · 전체</option></select></div>
+      <div class="field"><label for="layout">작품 배치</label><select id="layout"><option value="auto">자동 · 가로 한 장 / 세로 두 장</option><option value="single">항상 한 장</option></select></div>
+      <div class="field"><label for="orientation">작품 비율</label><select id="orientation"><option value="all">전체 비율</option><option value="landscape">가로형만</option><option value="portrait">세로형만</option></select></div>
+      <div class="field"><label for="effect">전환 효과</label><select id="effect"><option value="fade">크로스 페이드</option><option value="slide">슬라이드</option><option value="none">즉시 전환</option></select></div>
+      <div class="field"><label for="theme">전시 테마</label><select id="theme"><option value="frameless">무테 전시</option><option value="museum">미술관 · 매트</option><option value="classic">클래식 액자</option></select></div>
+      <div class="theme-preview" id="themePreview" aria-hidden="true"><div class="sample-art"><span></span><span></span><span></span></div><div class="sample-art second"><span></span><span></span><span></span></div></div>
+      <div class="field"><label for="background">화면 배경</label><select id="background"><option value="theme">테마 기본</option><option value="black">검정</option><option value="white">흰색</option><option value="blur">작품 블러</option></select></div>
+      <div class="field"><label for="fit">이미지 비율 유지</label><select id="fit"><option value="contain">원본 전체 표시</option><option value="cover">화면 채우기 (잘림 허용)</option></select></div>
+      <div class="toggles"><label><input type="checkbox" id="clock"> 시계 표시</label><label><input type="checkbox" id="filename"> 파일명 표시</label><label><input type="checkbox" id="fullStart"> 시작 시 전체 화면</label><label><input type="checkbox" id="wake"> 화면 꺼짐 방지</label></div>
+      <div class="subheading audioheading"><h3>배경음악</h3><span id="musicCount" class="muted">0곡</span></div>
+      <div class="audio-row"><button id="musicBtn" class="outline">＋ 음악 파일</button><button id="clearMusic" class="textbutton">비우기</button><input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden></div>
+      <div class="field"><label for="musicOrder">음악 순서</label><select id="musicOrder"><option value="sequence">순차 반복</option><option value="shuffle">스마트 셔플</option></select></div>
+      <div class="field volume"><label for="volume">볼륨</label><input type="range" id="volume" min="0" max="100" step="1"><output id="volumeVal">40%</output></div>
+      <div id="musicStatus" class="note" role="status">사용자 음악 파일만 재생합니다.</div>
+    </section>
+  </div>
+  <footer><span>TOYO FRAME</span><span>로컬 전시 · 원본 파일 유지</span><span>V.1.0</span></footer>
+</main>
+<section id="viewer" hidden aria-label="작품 감상">
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="stage" class="stage"></div>
+  <div id="viewClock" hidden></div>
+  <div id="viewInfo" hidden></div>
+  <div id="viewControls">
+    <div class="topbar"><button id="exitView" title="설정으로 돌아가기">← 설정</button><div><span id="viewAlbum"></span><span id="progress"></span></div><button id="fullscreen" title="전체 화면">⛶</button></div>
+    <div class="bottombar"><button id="prev" title="이전 작품">‹</button><button id="playPause" title="재생 / 일시 정지">Ⅱ</button><button id="next" title="다음 작품">›</button><div id="viewFavs"></div><button id="toggleMusic" title="배경음악">♫</button></div>
+  </div>
+  <div id="viewMessage" role="status" hidden></div>
+</section>
+<audio id="audio" preload="metadata"></audio>
+<script src="gallery.js"></script>
+<script>
+/* Pure slideshow queue and geometry; no browser dependencies. */
+(function(g){
+ 'use strict';
+ const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+ const compare=(a,b)=>collator.compare(a,b);
+ function shuffle(items,rng=Math.random){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function orient(a){return a.width&&a.height&&a.width<a.height?'portrait':'landscape'}
+ function eligible(items,source,album,orientation,favs){return items.filter(a=>(source==='all'||source==='favorites'&&favs.has(a.id)||a.source===source)&&(album==='all'||a.album===album)&&(orientation==='all'||orient(a)===orientation))}
+ function order(items,mode,rng=Math.random,lastId=null){
+  const sorted=items.slice().sort((a,b)=>compare(a.album,b.album)||compare(a.name,b.name)||compare(a.id,b.id));
+  if(mode==='globalShuffle'){
+   const s=shuffle(sorted,rng);if(s.length>1&&s[0].id===lastId){[s[0],s[1]]=[s[1],s[0]]}return s.map(a=>a.id)
+  }
+  if(mode==='albumShuffle'){
+   const groups=new Map();for(const a of sorted){if(!groups.has(a.album))groups.set(a.album,[]);groups.get(a.album).push(a)}
+   const s=[];for(const group of groups.values()){const p=shuffle(group,rng);if(!s.length&&p.length>1&&p[0].id===lastId)[p[0],p[1]]=[p[1],p[0]];s.push(...p)}return s.map(a=>a.id)
+  }
+  return sorted.map(a=>a.id)
+ }
+ function slides(ids,byId,wide,layout){
+  const all=[];for(let i=0;i<ids.length;i++){const a=byId.get(ids[i]);if(!a)continue;const b=byId.get(ids[i+1]);if(wide&&layout==='auto'&&orient(a)==='portrait'&&b&&orient(b)==='portrait'&&a.album===b.album){all.push([a.id,b.id]);i++}else all.push([a.id])}return all
+ }
+ function restoreOrder(saved,items,mode,rng=Math.random){
+  const ids=new Set(items.map(x=>x.id)),seen=new Set();
+  const list=(Array.isArray(saved)?saved:[]).filter(id=>ids.has(id)&&!seen.has(id)&&seen.add(id));
+  if(!list.length)return order(items,mode,rng);
+  const missing=items.filter(a=>!seen.has(a.id));return list.concat(order(missing,mode,rng));
+ }
+ function frameSize(w,h,n,ratio,theme,fit){
+  const gap=n>1?Math.max(8,Math.min(34,w*.018)):0;
+  const margin=theme==='frameless'?0:Math.max(12,Math.min(w,h)*.04);
+  const maxW=Math.max(1,(w-margin*2-gap*(n-1))/n),maxH=Math.max(1,h-margin*2);
+  const padding=theme==='frameless'?0:Math.max(3,Math.min(22,Math.min(maxW,maxH)*.036));
+  const border=theme==='classic'?Math.max(5,Math.min(14,w*.01)):theme==='museum'?1:0;
+  const edge=2*(padding+border),iw=Math.max(1,maxW-edge),ih=Math.max(1,maxH-edge);
+  let width=iw,height=ih;
+  if(fit!=='cover'||n>1){if(iw/ih>ratio)width=ih*ratio;else height=iw/ratio}
+  return{width:Math.floor(width+edge),height:Math.floor(height+edge),padding};
+ }
+ const api={shuffle,orient,eligible,order,slides,restoreOrder,frameSize,compare};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.ToyoCore=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+(() => {
+'use strict';
+const C=window.ToyoCore,$=id=>document.getElementById(id);
+const DEFAULT={source:'all',album:'all',interval:15,order:'albumShuffle',layout:'auto',orientation:'all',effect:'fade',theme:'frameless',background:'theme',fit:'contain',clock:false,filename:false,fullStart:true,wake:true,volume:40,musicOrder:'sequence',keep:true};
+const key='toyo-frame-v1',configKeys=Object.keys(DEFAULT).filter(k=>!['source','album'].includes(k));
+let prefs={},favorites=new Set(),bookmark=null;
+try{const s=JSON.parse(localStorage.getItem(key)||'{}');prefs=s.prefs||{};favorites=new Set(Array.isArray(s.favs)?s.favs:[]);bookmark=s.bookmark||null}catch{}
+let cfg={...DEFAULT,...prefs};for(const k of configKeys){const e=$(k);if(e.type==='checkbox')e.checked=!!cfg[k];else{e.value=String(cfg[k]);if(e.value===''){cfg[k]=DEFAULT[k];e.value=String(cfg[k])}}}
+if(!['all','builtin','local','favorites'].includes(cfg.source))cfg.source='all';if(typeof cfg.album!=='string')cfg.album='all';
+const assets=new Map(),audioItems=new Map(),bad=new Set();
+let db=null,dbIssue=false,storageIssue=false,busy=false;
+let viewer=false,playing=false,ids=[],pages=[],pageIndex=0,current=null,previous=null,prepared=null,timer=null,hideTimer=null,msgTimer=null,clockTimer=null,generation=0,wakeLock=null,dir=1;
+let audioQueue=[],audioPos=-1,audioUrl=null,audioWanted=false;
+const imageExt=/\.(?:jpe?g|png|webp|avif|bmp|gif|svg|heic|heif|tiff?)$/i,audioExt=/\.(?:mp3|m4a|wav|ogg|opus|aac|flac|webm)$/i;
+const isImage=f=>f.type?.startsWith('image/')||imageExt.test(f.name);
+const isAudio=f=>f.type?.startsWith('audio/')||audioExt.test(f.name);
+const filePath=f=>f.webkitRelativePath||f.name;
+const localId=f=>'local:'+filePath(f)+'|'+f.size+'|'+f.lastModified;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({prefs:cfg,favs:[...favorites],bookmark}));storageIssue=false}
+ catch{storageIssue=true}
+}
+function record(){
+ if(!viewer||!pages.length)return;
+ bookmark={ids:ids.slice(),id:pages[pageIndex]?.[0],scope:scopeKey(),when:Date.now()};
+ save();
+}
+function scopeKey(){return [cfg.source,cfg.album,cfg.orientation,cfg.order].join('|')}
+function status(message){$('importStatus').textContent=message}
+function musicStatus(message){$('musicStatus').textContent=message}
+function announce(message){const el=$('viewMessage');el.textContent=message;el.hidden=false;clearTimeout(msgTimer);msgTimer=setTimeout(()=>el.hidden=true,3000)}
+function openDB(){
+ return new Promise(resolve=>{
+  if(!window.indexedDB){resolve(null);return}
+  let req;try{req=indexedDB.open('TOYO_FRAME_MEDIA',1)}catch{resolve(null);return}
+  let done=false;const finish=x=>{if(!done){done=true;resolve(x)}};
+  req.onupgradeneeded=()=>{const d=req.result;for(const n of ['meta','blobs'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})};
+  req.onsuccess=()=>finish(req.result);req.onerror=()=>finish(null);req.onblocked=()=>finish(null);setTimeout(()=>finish(null),4000)
+ })
+}
+function dbRun(stores,mode,fn){
+ return new Promise((resolve,reject)=>{
+  if(!db){reject(Error('storage unavailable'));return}
+  try{const tx=db.transaction(stores,mode);let req=fn(tx),val;tx.oncomplete=()=>resolve(req?req.result:val);tx.onerror=()=>reject(tx.error||Error('storage'));tx.onabort=()=>reject(tx.error||Error('storage aborted'))}
+  catch(e){reject(e)}
+ })
+}
+async function persistAsset(a){
+ if(!db||!a.file)return false;
+ try{
+  const meta={...a,persisted:true};delete meta.file;
+  await dbRun(['meta','blobs'],'readwrite',tx=>{tx.objectStore('meta').put(meta);tx.objectStore('blobs').put({id:a.id,blob:a.file})});
+  a.persisted=true;return true
+ }catch{return false}
+}
+async function eraseStored(items){
+ if(!db)return;try{await dbRun(['meta','blobs'],'readwrite',tx=>{for(const a of items){tx.objectStore('meta').delete(a.id);tx.objectStore('blobs').delete(a.id)}})}catch{dbIssue=true}
+}
+async function blobOf(a){if(a.file)return a.file;if(a.persisted&&db){try{return (await dbRun(['blobs'],'readonly',tx=>tx.objectStore('blobs').get(a.id)))?.blob}catch{}}return null}
+async function urlOf(a){if(a.source==='builtin')return{url:a.url,owned:false};const b=await blobOf(a);if(!b)throw Error('file missing');return{url:URL.createObjectURL(b),owned:true}}
+function release(item){if(item?.owned)URL.revokeObjectURL(item.url)}
+function measure(url,timeout=10000){
+ return new Promise((resolve,reject)=>{const im=new Image();let finished=false;const done=(e)=>{if(finished)return;finished=true;clearTimeout(t);im.onload=im.onerror=null;if(e)reject(e);else resolve({width:im.naturalWidth,height:im.naturalHeight});im.src=''};const t=setTimeout(()=>done(Error('time out')),timeout);im.onload=()=>done();im.onerror=()=>done(Error('invalid image'));im.src=url})
+}
+async function dimension(a){if(a.width>0&&a.height>0)return true;let src;try{src=await urlOf(a);Object.assign(a,await measure(src.url));return true}catch{return false}finally{release(src)}}
+function builtinEntries(){
+ const list=Array.isArray(window.TOYO_GALLERY)?window.TOYO_GALLERY:[];
+ for(const entry of list){
+  const x=typeof entry==='string'?{path:entry}:entry;if(!x||typeof x.path!=='string')continue;
+  const path=x.path.replace(/\\/g,'/');if(!path.startsWith('images/')||path.split('/').some(p=>p==='..'||p==='.')||!imageExt.test(path))continue;
+  const parts=path.split('/'),id='builtin:'+path;
+  assets.set(id,{id,source:'builtin',album:parts.length>2?parts.slice(1,-1).join('/'):'내장 갤러리',name:parts.at(-1),url:path.split('/').map(encodeURIComponent).join('/'),width:Number(x.width)||0,height:Number(x.height)||0})
+ }
+}
+function sourceItems(){return [...assets.values()].filter(a=>!bad.has(a.id)&&(cfg.source==='all'||cfg.source==='favorites'&&favorites.has(a.id)||cfg.source===a.source))}
+function playable(){return C.eligible([...assets.values()].filter(a=>!bad.has(a.id)),cfg.source,cfg.album,cfg.orientation,favorites)}
+function albumGroups(items){const groups=new Map();for(const a of items){groups.set(a.album,(groups.get(a.album)||0)+1)}return [...groups].sort((a,b)=>C.compare(a[0],b[0]))}
+function refresh(){
+ const all=[...assets.values()].filter(a=>!bad.has(a.id)),src=sourceItems(),groups=albumGroups(src);
+ if(cfg.album!=='all'&&!groups.some(x=>x[0]===cfg.album)){cfg.album='all';save()}
+ $('artCount').textContent=all.length;$('albumCount').textContent=albumGroups(all).length;$('favCount').textContent=all.filter(a=>favorites.has(a.id)).length;
+ $('nAll').textContent=all.length;$('nBuilt').textContent=all.filter(a=>a.source==='builtin').length;$('nLocal').textContent=all.filter(a=>a.source==='local').length;$('nFav').textContent=all.filter(a=>favorites.has(a.id)).length;
+ document.querySelectorAll('[data-source]').forEach(b=>{const selected=b.dataset.source===cfg.source;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});
+ const sel=$('album');sel.replaceChildren(new Option('전체 앨범 · 연속 전시','all'));
+ for(const [name,num] of groups)sel.add(new Option(name+' · '+num+'장',name));sel.value=cfg.album;
+ const list=$('albumList');list.replaceChildren();
+ if(!groups.length){let p=document.createElement('div');p.className='empty-albums';p.textContent='등록된 앨범이 없습니다.';list.append(p)}
+ for(const [name,num] of groups){let b=document.createElement('button'),a=document.createElement('span'),n=document.createElement('span');b.className='album-row'+(cfg.album===name?' selected':'');a.textContent=name;n.textContent=num+'장';b.append(a,n);b.onclick=()=>{cfg.album=cfg.album===name?'all':name;save();refresh()};list.append(b)}
+ const listPlayable=playable();$('start').disabled=busy||!listPlayable.length;$('resume').disabled=busy||!bookmark||bookmark.scope!==scopeKey()||!listPlayable.some(a=>a.id===bookmark.id);
+ $('clearLocal').disabled=busy||!all.some(a=>a.source==='local');
+ $('musicCount').textContent=audioItems.size+'곡';$('clearMusic').disabled=busy||!audioItems.size;
+ $('volumeVal').textContent=cfg.volume+'%';$('themePreview').className='theme-preview '+cfg.theme;
+ for(const id of ['folderBtn','filesBtn','musicBtn','manifestBtn'])$(id).disabled=busy
+}
+function setBusy(v){busy=v;refresh()}
+function albumOf(f){const p=filePath(f).split('/');return p.length>1?p.slice(0,-1).join('/'):'선택한 사진'}
+async function importPhotos(files){
+ if(busy)return;const list=[...files].filter(isImage);if(!list.length){status('지원되는 이미지 파일을 찾지 못했습니다.');return}
+ setBusy(true);const keep=cfg.keep;let added=0,skipped=0,stored=0,failed=0;let i=0;
+ status('이미지 확인 중 · 0 / '+list.length);
+ // Four decoders at most. Dimensions are retained; full decoded images are discarded.
+ async function worker(){while(i<list.length){const f=list[i++],id=localId(f);if(assets.has(id)){skipped++;continue}
+  const a={id,source:'local',album:albumOf(f),name:f.name,file:f,width:0,height:0};
+  if(!await dimension(a)){failed++;continue}
+  assets.set(id,a);added++;if(keep&&await persistAsset(a))stored++;
+  if((added+failed)%10===0)status('이미지 확인 중 · '+(added+skipped+failed)+' / '+list.length)
+ }}
+ await Promise.all(Array.from({length:Math.min(4,list.length)},worker));
+ cfg.source='local';cfg.album='all';save();setBusy(false);
+ const suffix=keep&&stored<added?' · '+(added-stored)+'장은 이번 실행에서만 사용 가능 (저장 공간/브라우저 제한)':'';
+ status(added+'장 추가 · '+skipped+'장 중복 제외'+(failed?' · '+failed+'장 열기 실패':'')+suffix+(keep?'':' · 이번 실행에서만 사용'))
+}
+async function importMusic(files){
+ if(busy)return;const list=[...files].filter(isAudio);if(!list.length){musicStatus('지원되는 음악 파일을 선택하세요.');return}
+ setBusy(true);let added=0,saved=0;for(const file of list){
+  const id='audio:'+file.name+'|'+file.size+'|'+file.lastModified;if(audioItems.has(id))continue;
+  const a={id,source:'local',type:'audio',name:file.name,file};audioItems.set(id,a);added++;if(cfg.keep&&await persistAsset(a))saved++
+ }
+ audioQueue=[];save();setBusy(false);musicStatus(added+'곡 추가'+(cfg.keep&&saved<added?' · 일부 파일은 이번 실행에서만 사용 가능':''))
+}
+async function makeManifest(files){
+ if(busy)return;const list=[...files].filter(isImage);if(!list.length){status('images 폴더에서 이미지를 찾을 수 없습니다.');return}
+ setBusy(true);let entries=[],failed=0,index=0;
+ status('내장 목록 생성 중…');
+ async function worker(){while(index<list.length){const f=list[index++],p=filePath(f).split('/');p.shift();if(!p.length){failed++;continue}
+  const u=URL.createObjectURL(f);try{const dim=await measure(u);entries.push({path:'images/'+p.join('/'),...dim})}catch{failed++}finally{URL.revokeObjectURL(u)}
+ }}
+ await Promise.all(Array.from({length:Math.min(4,list.length)},worker));entries.sort((a,b)=>C.compare(a.path,b.path));
+ const blob=new Blob(['window.TOYO_GALLERY = '+JSON.stringify(entries,null,2)+';\n'],{type:'text/javascript'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download='gallery.js';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+ setBusy(false);status(entries.length+'장 목록 생성 완료'+(failed?' · '+failed+'장 제외':'')+'. gallery.js를 패키지 안에 덮어쓰고 새로고침하세요.')
+}
+async function clearLocal(){
+ if(busy||!confirm('사용자 작품 목록과 브라우저에 보관한 사본만 삭제할까요? 원본 파일은 삭제하지 않습니다.'))return;
+ setBusy(true);const items=[...assets.values()].filter(a=>a.source==='local');await eraseStored(items);for(const a of items){assets.delete(a.id);bad.delete(a.id);favorites.delete(a.id)}
+ if(bookmark&&!assets.has(bookmark.id))bookmark=null;save();setBusy(false);status('사용자 갤러리를 비웠습니다. 원본 파일은 유지됩니다.')
+}
+async function clearMusic(){
+ if(busy||!confirm('보관된 음악 목록만 비울까요? 원본 음악은 삭제하지 않습니다.'))return;setBusy(true);stopMusic();await eraseStored([...audioItems.values()]);audioItems.clear();audioQueue=[];setBusy(false);musicStatus('음악 목록을 비웠습니다.')
+}
+document.querySelectorAll('[data-source]').forEach(b=>b.addEventListener('click',()=>{cfg.source=b.dataset.source;cfg.album='all';save();refresh()}));
+$('album').onchange=()=>{cfg.album=$('album').value;save();refresh()};
+for(const k of configKeys){const e=$(k);e.addEventListener('change',()=>{cfg[k]=e.type==='checkbox'?e.checked:['interval','volume'].includes(k)?Number(e.value):e.value;if(k==='volume')$('audio').volume=cfg.volume/100;save();refresh()})}
+$('volume').addEventListener('input',()=>{cfg.volume=Number($('volume').value);$('volumeVal').textContent=cfg.volume+'%';$('audio').volume=cfg.volume/100;save()});
+$('folderBtn').onclick=()=>$('folderFiles').click();$('filesBtn').onclick=()=>$('photoFiles').click();$('musicBtn').onclick=()=>$('musicFiles').click();$('manifestBtn').onclick=()=>$('manifestFiles').click();
+for(const id of ['folderFiles','photoFiles'])$(id).onchange=e=>{const list=[...e.target.files];e.target.value='';importPhotos(list)};
+$('musicFiles').onchange=e=>{const list=[...e.target.files];e.target.value='';importMusic(list)};
+$('manifestFiles').onchange=e=>{const list=[...e.target.files];e.target.value='';makeManifest(list)};
+$('clearLocal').onclick=clearLocal;$('clearMusic').onclick=clearMusic;
+// Playback; resources are limited to active, outgoing and one preloaded slide.
+function wide(){return innerWidth>=innerHeight*1.14}
+function rebuildPages(anchor){pages=C.slides(ids,assets,wide(),cfg.layout);const i=pages.findIndex(p=>p.includes(anchor));pageIndex=i<0?0:i}
+function setupOrder(resume=false,lastId=null){
+ const items=playable();
+ ids=resume&&bookmark?.scope===scopeKey()?C.restoreOrder(bookmark.ids,items,cfg.order):C.order(items,cfg.order,Math.random,lastId);
+ rebuildPages(resume?bookmark?.id:null)
+}
+function releaseSlide(slide){if(!slide)return;for(const item of slide.items)release(item);slide.el?.remove()}
+let prepTicket=0;
+function dropPrepared(){prepTicket++;if(prepared)releaseSlide(prepared.slide);prepared=null}
+async function loadSlide(page){
+ const items=[];let dropped=[];
+ try{
+  for(const id of page){const a=assets.get(id);if(!a)continue;let src=null;
+   try{
+    src=await urlOf(a);const im=new Image();im.alt=a.name;im.draggable=false;im.src=src.url;
+    await new Promise((resolve,reject)=>{if(im.complete){if(im.naturalWidth)resolve();else reject(Error('image'));return}const t=setTimeout(()=>reject(Error('image timeout')),10000);im.onload=()=>{clearTimeout(t);resolve()};im.onerror=()=>{clearTimeout(t);reject(Error('image'))}});
+    if(!a.width||!a.height){a.width=im.naturalWidth;a.height=im.naturalHeight}
+    items.push({...src,a,im});src=null;
+   }catch{release(src);dropped.push(id)}
+  }
+  return{items,dropped,el:null}
+ }catch(e){for(const item of items)release(item);return{items:[],dropped:page,el:null}}
+}
+function styleSlide(slide){
+ if(!slide?.el)return;const n=slide.items.length,w=$('stage').clientWidth||innerWidth,h=$('stage').clientHeight||innerHeight;
+ slide.items.forEach(item=>{const f=item.frame;if(!f)return;const sz=C.frameSize(w,h,n,item.a.width/item.a.height||1,cfg.theme,cfg.fit);f.style.width=sz.width+'px';f.style.height=sz.height+'px';f.style.padding=sz.padding+'px';f.classList.toggle('cover',cfg.fit==='cover'&&n===1)})
+}
+function paint(slide,direction){
+ if(previous){releaseSlide(previous);previous=null}
+ const old=current,el=document.createElement('div');el.className='layer '+cfg.theme;slide.el=el;
+ for(const item of slide.items){const fig=document.createElement('div');fig.className='frame';item.frame=fig;fig.append(item.im);el.append(fig)}
+ $('stage').append(el);styleSlide(slide);current=slide;
+ if(old&&cfg.effect!=='none'){
+  previous=old;const fade=cfg.effect==='fade';if(direction<0){el.classList.add('reverse');old.el.classList.add('reverse')}
+  el.classList.add(fade?'fadeIn':'slideIn');old.el.classList.remove('fadeIn','slideIn');old.el.classList.add(fade?'fadeOut':'slideOut');
+  setTimeout(()=>{if(previous===old){releaseSlide(old);previous=null}},720)
+ }else if(old)releaseSlide(old);
+ if(cfg.background==='blur'&&slide.items[0])$('backdrop').style.backgroundImage='url('+JSON.stringify(slide.items[0].url)+')';else $('backdrop').style.backgroundImage='';
+}
+function controls(){
+ const now=pages[pageIndex]||[],first=assets.get(now[0]);$('viewAlbum').textContent=first?.album||'';
+ $('progress').textContent=(pageIndex+1)+' / '+pages.length+' 화면 · '+ids.length+'장';
+ $('playPause').textContent=playing?'Ⅱ':'▶';$('playPause').setAttribute('aria-label',playing?'일시정지':'재생');
+ const f=$('viewFavs');f.replaceChildren();now.forEach((id,i)=>{const a=assets.get(id);if(!a||bad.has(id))return;const b=document.createElement('button');b.textContent=(favorites.has(id)?'★':'☆')+(now.length>1?' '+(i+1):'');b.classList.toggle('active',favorites.has(id));b.title=(favorites.has(id)?'즐겨찾기 해제':'즐겨찾기 추가')+' — '+a.name;b.setAttribute('aria-label',b.title);b.onclick=()=>{if(favorites.has(id))favorites.delete(id);else favorites.add(id);save();controls();announce(favorites.has(id)?'즐겨찾기에 추가했습니다.':'즐겨찾기에서 해제했습니다.')};f.append(b)});
+ $('toggleMusic').classList.toggle('active',audioWanted);$('toggleMusic').disabled=!audioItems.size;
+ $('viewInfo').hidden=!cfg.filename;$('viewInfo').textContent=now.map(id=>assets.get(id)?.name||'').filter(Boolean).join('　/　');
+}
+function schedule(){clearTimeout(timer);if(viewer&&playing)timer=setTimeout(()=>advance(1,false),Math.max(5,Number(cfg.interval))*1000)}
+function preload(){
+ dropPrepared();if(!viewer||pageIndex+1>=pages.length)return;
+ const nextPage=pages[pageIndex+1],key=nextPage.join('|'),ticket=prepTicket;
+ loadSlide(nextPage).then(slide=>{if(ticket!==prepTicket||!viewer){releaseSlide(slide);return}prepared={key,slide}})
+}
+async function display(direction=1){
+ if(!viewer||!pages.length)return;clearTimeout(timer);const ticket=++generation,page=pages[pageIndex].slice(),key=page.join('|');let slide;
+ if(prepared?.key===key){slide=prepared.slide;prepared=null;prepTicket++}else{dropPrepared();slide=await loadSlide(page)}
+ if(!viewer||ticket!==generation){releaseSlide(slide);return}
+ for(const id of slide.dropped)bad.add(id);
+ if(!slide.items.length){
+  releaseSlide(slide);const anchor=page[0];ids=ids.filter(id=>!bad.has(id));rebuildPages(anchor);if(!pages.length){exitViewer();status('읽을 수 있는 작품이 없습니다. 폴더를 다시 선택해주세요.');return}await display(direction);return
+ }
+ paint(slide,direction);controls();record();preload();schedule();
+}
+function advance(step,manual=true){
+ if(!viewer||!pages.length)return;clearTimeout(timer);dir=step;
+ if(step>0&&pageIndex>=pages.length-1){const last=pages[pageIndex].at(-1);setupOrder(false,last);if(!pages.length){exitViewer();return}}
+ else pageIndex=(pageIndex+step+pages.length)%pages.length;
+ display(step);if(manual)showUI()
+}
+function togglePlay(){if(!viewer)return;playing=!playing;controls();if(playing)schedule();else clearTimeout(timer);showUI()}
+function showUI(){if(!viewer)return;$('viewControls').classList.remove('hidden-ui');$('viewControls').inert=false;clearTimeout(hideTimer);hideTimer=setTimeout(()=>{$('viewControls').classList.add('hidden-ui');if(document.activeElement&&$('viewControls').contains(document.activeElement))document.activeElement.blur();$('viewControls').inert=true},3000)}
+async function getWake(){if(!cfg.wake||!viewer||!navigator.wakeLock||document.hidden)return;try{if(!wakeLock||wakeLock.released){const lock=await navigator.wakeLock.request('screen');if(!viewer)await lock.release();else wakeLock=lock}}catch{}}
+async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else if($('viewer').requestFullscreen)await $('viewer').requestFullscreen();else announce('이 브라우저는 전체 화면을 지원하지 않습니다.')}catch{announce('전체 화면을 사용할 수 없습니다. 브라우저 설정을 확인하세요.')}}
+function updateClock(){const d=new Date();$('viewClock').replaceChildren(document.createTextNode(d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})));const s=document.createElement('small');s.textContent=d.toLocaleDateString('ko-KR',{weekday:'short',month:'2-digit',day:'2-digit'});$('viewClock').append(s)}
+function startViewer(resume=false){
+ if(busy||!playable().length)return;viewer=true;playing=true;setupOrder(resume);$('dashboard').hidden=true;$('viewer').hidden=false;document.body.classList.add('viewing');$('viewer').dataset.theme=cfg.theme;$('viewer').dataset.bg=cfg.background;$('viewClock').hidden=!cfg.clock;
+ if(cfg.clock){updateClock();clockTimer=setInterval(updateClock,1000)}
+ if(cfg.fullStart&&!document.fullscreenElement)toggleFull();getWake();showUI();display(1);if(audioItems.size){audioWanted=true;startMusic()}
+}
+function exitViewer(){
+ if(!viewer)return;record();viewer=false;playing=false;generation++;clearTimeout(timer);clearTimeout(hideTimer);clearInterval(clockTimer);dropPrepared();releaseSlide(current);releaseSlide(previous);current=previous=null;$('stage').replaceChildren();$('backdrop').style.backgroundImage='';stopMusic();
+ if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ $('viewer').hidden=true;$('dashboard').hidden=false;document.body.classList.remove('viewing');refresh()
+}
+$('start').onclick=()=>startViewer(false);$('resume').onclick=()=>startViewer(true);
+$('exitView').onclick=exitViewer;$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);$('playPause').onclick=togglePlay;$('fullscreen').onclick=toggleFull;
+$('viewer').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showUI()});
+let pointer=null;
+$('stage').addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,id:e.pointerId};try{$('stage').setPointerCapture(e.pointerId)}catch{}});
+$('stage').addEventListener('pointerup',e=>{if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)advance(dx<0?1:-1);else showUI()});
+$('stage').addEventListener('pointercancel',()=>pointer=null);
+document.addEventListener('keydown',e=>{if(!viewer||e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;const k=e.key.toLowerCase();if(k==='tab'){showUI();return}if(['arrowleft','arrowright',' ','escape','f','m','s'].includes(k)){e.preventDefault();if(e.repeat)return;if(k==='arrowleft')advance(-1);if(k==='arrowright')advance(1);if(k===' ')togglePlay();if(k==='escape')exitViewer();if(k==='f')toggleFull();if(k==='m')toggleMusic();if(k==='s')showUI()}});
+let resizeTimer;window.addEventListener('resize',()=>{if(!viewer)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const anchor=pages[pageIndex]?.[0],old=pages[pageIndex]?.join('|');rebuildPages(anchor);if(pages[pageIndex]?.join('|')!==old)display(1);else{styleSlide(current);styleSlide(previous)}},120)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);record()}else if(viewer){getWake();schedule()}});
+window.addEventListener('pagehide',()=>{record();save()});
+// User-supplied background music only.
+const audio=$('audio');audio.volume=cfg.volume/100;
+function stopMusic(){audioWanted=false;audio.pause();audio.removeAttribute('src');audio.load();release(audioUrl);audioUrl=null;audioPos=-1}
+async function startMusic(next=false){
+ if(!viewer||!audioWanted||!audioItems.size)return;
+ if(!audioQueue.length||audioPos>=audioQueue.length-1&&next){
+  const old=audioQueue[audioPos],list=[...audioItems.keys()];audioQueue=cfg.musicOrder==='shuffle'?C.shuffle(list):list.sort((a,b)=>C.compare(audioItems.get(a).name,audioItems.get(b).name));if(cfg.musicOrder==='shuffle'&&list.length>1&&audioQueue[0]===old)[audioQueue[0],audioQueue[1]]=[audioQueue[1],audioQueue[0]];audioPos=-1
+ }
+ if(!next&&audioUrl&&audio.src){try{await audio.play();controls();return}catch{}}
+ audioPos=next?audioPos+1:Math.max(0,audioPos);const a=audioItems.get(audioQueue[audioPos]);if(!a){audioWanted=false;controls();return}
+ let src;try{src=await urlOf(a);if(!viewer||!audioWanted){release(src);return}release(audioUrl);audioUrl=src;audio.src=src.url;audio.volume=cfg.volume/100;await audio.play();controls()}
+ catch{audioWanted=false;controls();announce('음악을 재생하려면 ♫ 버튼을 눌러주세요.')}
+}
+function toggleMusic(){if(!audioItems.size)return;audioWanted=!audioWanted;if(audioWanted)startMusic();else audio.pause();controls();showUI()}
+$('toggleMusic').onclick=toggleMusic;audio.addEventListener('ended',()=>startMusic(true));audio.addEventListener('error',()=>{if(audioWanted){audioWanted=false;controls();announce('음악 파일을 재생할 수 없습니다.')}})
+async function init(){
+ builtinEntries();setBusy(true);status('저장된 작품과 내장 갤러리를 확인하는 중…');
+ db=await openDB();if(db){try{const all=await dbRun(['meta'],'readonly',tx=>tx.objectStore('meta').getAll());for(const a of all){(a.type==='audio'?audioItems:assets).set(a.id,a)}}catch{dbIssue=true}}
+ const unknown=[...assets.values()].filter(a=>!a.width||!a.height);let i=0;
+ await Promise.all(Array.from({length:Math.min(4,unknown.length)},async()=>{while(i<unknown.length){const a=unknown[i++];if(!await dimension(a))bad.add(a.id)}}));
+ setBusy(false);
+ status(assets.size?('작품 '+(assets.size-bad.size)+'장 준비 완료.'+(bad.size?' '+bad.size+'장 접근 실패.':'')+(!db||dbIssue?' 사진 복원은 브라우저 저장 지원에 따라 제한됩니다.':'')):('작품 폴더 또는 사진을 선택하세요.'+(!db?' 이 브라우저는 사진 영구 저장을 지원하지 않을 수 있습니다.':'')));
+ if(audioItems.size)musicStatus(audioItems.size+'곡 준비 완료. 전시 시작 시 재생합니다.');
+ if(cfg.keep&&!db)status($('importStatus').textContent+' 사진은 이번 실행에서만 사용될 수 있습니다.');
+}
+init().catch(e=>{console.error(e);setBusy(false);status('저장된 갤러리를 읽지 못했습니다. 사진을 다시 선택해주세요.')})
+})();
+
+</script>
+</body>
+</html>
