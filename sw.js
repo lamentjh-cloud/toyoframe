@@ -2,12 +2,12 @@
 // Cache only the application shell. Imported art/audio stays in IndexedDB.
 const SCOPE = self.registration.scope;
 const PREFIX = 'toyo-frame-shell:' + SCOPE + ':';
-const CACHE = PREFIX + 'v1.1';
+const CACHE = PREFIX + 'v1.1.2';
 const home = new URL('./index.html', SCOPE).href;
 const root = new URL('./', SCOPE).href;
 const urls = [
   './index.html','./gallery.js','./pwa.js','./manifest.webmanifest',
-  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'
+  './icon-192.png','./icon-512.png','./icon-maskable-512.png'
 ].map(p => new URL(p, SCOPE).href);
 const known = new Set(urls);
 self.addEventListener('install', event => {

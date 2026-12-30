@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ece8de">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TOYO FRAME — 개인 디지털 갤러리</title>
@@ -36,7 +36,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
 
 
 .pwa-install{margin-top:14px;display:flex;flex-direction:column;gap:5px}
-.pwa-install .outline{font-size:13px;min-height:44px}
+.pwa-install .outline{font-size:15px;min-height:50px;border:2px solid var(--accent);color:var(--accent);background:var(--white)}.pwa-install .outline:hover:not(:disabled){background:#f4dfd4}.pwa-install .outline:disabled{border-color:var(--line);color:var(--muted)}
 .pwa-install p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .pwa-install .pwa-ready{color:var(--muted);font-size:12px}
 </style>
@@ -54,8 +54,8 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
       </div>
       <div class="launch"><button class="accent big" id="start" disabled>전시 시작 <span>↗</span></button><button id="resume" class="outline" disabled>이어서 감상 <span>→</span></button></div>
       <div class="help-short">감상 중 화면 터치 또는 마우스 이동으로 메뉴를 표시합니다.</div>
-      <div class="pwa-install" id="pwaPanel" hidden>
-        <button class="outline" id="installApp" hidden>앱 설치 <span aria-hidden="true">↓</span></button>
+      <div class="pwa-install" id="pwaPanel">
+        <button class="outline" id="installApp"><span id="installLabel">TOYO FRAME 설치</span><span aria-hidden="true">↓</span></button>
         <p id="pwaHint" role="status"></p>
       </div>
     </section>
@@ -101,7 +101,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
       <div id="musicStatus" class="note" role="status">사용자 음악 파일만 재생합니다.</div>
     </section>
   </div>
-  <footer><span>TOYO FRAME</span><span>로컬 전시 · 원본 파일 유지</span><span>V.1.1</span></footer>
+  <footer><span>TOYO FRAME</span><span>로컬 전시 · 원본 파일 유지</span><span>V.1.1.2</span></footer>
 </main>
 <section id="viewer" hidden aria-label="작품 감상">
   <div id="backdrop" aria-hidden="true"></div>
