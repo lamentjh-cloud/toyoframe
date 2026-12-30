@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ece8de">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TOYO FRAME — 개인 디지털 갤러리</title>
 <style>
 :root{color-scheme:light;--paper:#ece8de;--ink:#222420;--muted:#686a61;--line:#aaa99f;--accent:#c84b22;--white:#f6f3eb;--ui-font:Arial,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
@@ -29,6 +34,11 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
 @media(max-width:700px){#dashboard{padding:18px max(18px,env(safe-area-inset-left)) 24px}.main-grid{grid-template-columns:1fr;gap:25px;padding-top:23px}.intro,.sources,.settings{grid-column:1;grid-row:auto}.intro-title h1{font-size:clamp(72px,14vw,102px);margin:6px 0 14px}.intro-sub{padding-bottom:16px}.collection-overview{margin-bottom:14px}.stat{padding:12px 8px 12px 0}.stat strong{font-size:35px}.big{min-height:54px}.launch{grid-template-columns:1.15fr 1fr}.launch .outline{font-size:13px}.help-short{margin-top:7px}.field{grid-template-columns:110px minmax(0,1fr)}.volume{grid-template-columns:110px minmax(0,1fr) 36px}.album-list{max-height:150px}.mast{font-size:10px}.bottombar{gap:5px}#viewControls button{min-width:42px;padding:7px 9px;font-size:14px}#prev,#next,#playPause,#fullscreen,#toggleMusic{font-size:21px}.topbar>div{font-size:11px}.theme-preview{height:90px}}
 @media(prefers-reduced-motion:reduce){.layer.fadeIn,.layer.fadeOut,.layer.slideIn,.layer.slideOut{animation-duration:.01ms}#viewControls{transition:none}}
 
+
+.pwa-install{margin-top:14px;display:flex;flex-direction:column;gap:5px}
+.pwa-install .outline{font-size:13px;min-height:44px}
+.pwa-install p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.pwa-install .pwa-ready{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -44,6 +54,10 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
       </div>
       <div class="launch"><button class="accent big" id="start" disabled>전시 시작 <span>↗</span></button><button id="resume" class="outline" disabled>이어서 감상 <span>→</span></button></div>
       <div class="help-short">감상 중 화면 터치 또는 마우스 이동으로 메뉴를 표시합니다.</div>
+      <div class="pwa-install" id="pwaPanel" hidden>
+        <button class="outline" id="installApp" hidden>앱 설치 <span aria-hidden="true">↓</span></button>
+        <p id="pwaHint" role="status"></p>
+      </div>
     </section>
     <section class="sources" aria-label="갤러리">
       <h2>갤러리 <span>GALLERY</span></h2>
@@ -87,7 +101,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-
       <div id="musicStatus" class="note" role="status">사용자 음악 파일만 재생합니다.</div>
     </section>
   </div>
-  <footer><span>TOYO FRAME</span><span>로컬 전시 · 원본 파일 유지</span><span>V.1.0</span></footer>
+  <footer><span>TOYO FRAME</span><span>로컬 전시 · 원본 파일 유지</span><span>V.1.1</span></footer>
 </main>
 <section id="viewer" hidden aria-label="작품 감상">
   <div id="backdrop" aria-hidden="true"></div>
@@ -424,5 +438,6 @@ init().catch(e=>{console.error(e);setBusy(false);status('저장된 갤러리를 
 })();
 
 </script>
+<script src="./pwa.js"></script>
 </body>
 </html>
